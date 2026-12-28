@@ -10,16 +10,23 @@ class Solution {
     public int subarrayGCD(int[] nums, int k) {
         int n = nums.length;
         int ans=0;
-        for(int i=0;i<n;i++){
-            int prevgcd = 0;
-            for(int j=i;j<n;j++){
-                int currgcd = gcd(prevgcd,nums[j]);
-                if(currgcd==k){
-                    ans+=1;
-                }
-                prevgcd=currgcd;
+       HashMap<Integer,Integer> prev = new HashMap<>();
+       for(int num : nums){
+            HashMap<Integer, Integer> curr = new HashMap<>();
+            curr.put(num,1);
+            for(var entry : prev.entrySet()){
+                int nextgcd = gcd(entry.getKey(),num);
+                int count = entry.getValue();
+
+                curr.put(nextgcd,curr.getOrDefault(nextgcd,0)+count);
             }
-        }
-        return ans;
+            for(var entry : curr.entrySet()){
+                if(entry.getKey()==k){
+                    ans+=entry.getValue();
+                }
+            }
+            prev=curr;
+       }
+       return ans;
     }
 }
